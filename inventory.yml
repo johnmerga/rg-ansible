@@ -2,12 +2,88 @@ all:
   children:
     servers:
       hosts:
-        server1-store-dev:
-          ansible_host: 15.220.17.167
-          ansible_user: ubuntu
-          ansible_ssh_private_key_file: /home/john/server/aws/poker/30sep2ddulfO1pdwu8A2.pem
-        # server2:
-        #   ansible_host: 5.6.7.8
+        # server1-n1-tmp-backup-repair:
+        #   ansible_host: 15.220.21.107
         #   ansible_user: ubuntu
-        #   ansible_ssh_private_key_file: path/to/current/private/key2
-        # Add more servers here...
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/30sep2ddulfO1pdwu8A2.pem
+        #
+        server2-store-api:
+          ansible_host: 15.220.17.110
+          ansible_user: ubuntu
+          ansible_ssh_private_key_file: /home/john/server/aws/poker/a57584ac-161a-44d1-b4ad-3046f347e40d.pem
+        #
+        # server3-n1-backup-repair:
+        #   ansible_host: 15.220.17.6
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/30sep2ddulfO1pdwu8A2.pem
+        #
+        # server4-n1-admin:
+        #   ansible_host: 15.220.17.21
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/3db91291-3db0-4edd-b9a0-c8cae9b21685.pem
+        #
+        # server5-quick-sight:
+        #   ansible_host: 15.220.17.167
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/30sep2ddulfO1pdwu8A2.pem
+        #
+        # server6-n1-data-validation:
+        #   ansible_host: 34.222.198.119
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/30sep2ddulfO1pdwu8A2.pem
+        #
+        # # N1-DB
+        # server7-n1-redis-server:
+        #   ansible_host: 15.220.17.152
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server8-n1-redis-buffer:
+        #   ansible_host: 15.220.17.235
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server9-mysql-production-background:
+        #   ansible_host: 15.220.17.75
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server10-mysql-production-standby:
+        #   ansible_host: 15.220.17.62
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server11-mysql-production-scheduler:
+        #   ansible_host: 15.220.17.178
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server12-mysql-production-admin-report:
+        #   ansible_host: 15.220.17.175
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server13-mysql-production-master-global:
+        #   ansible_host: 15.220.17.191
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server14-production-account-auth:
+        #   ansible_host: 15.220.17.99
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server15-production-ranking-registration:
+        #   ansible_host: 15.220.21.4
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server16-production-instance:
+        #   ansible_host: 15.220.21.226
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
+        #
+        # server17-production-gameplay-history:
+        #   ansible_host: 15.220.16.30
+        #   ansible_user: ubuntu
+        #   ansible_ssh_private_key_file: /home/john/server/aws/poker/r1b4-7kzb-26mm-faig-t4id-58mf-uaqr.pem
