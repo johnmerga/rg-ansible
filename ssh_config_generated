@@ -1,0 +1,7 @@
+Host server2-store-api
+    HostName 15.220.17.110
+    User ubuntu
+    IdentityFile /home/john/Documents/work/mereb/individual/poker/new-ssh/generated_keys/15.220.17.110-server2-store-api/15.220.17.110-server2-store-api_id_rsa
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+

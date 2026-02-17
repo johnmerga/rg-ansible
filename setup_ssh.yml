@@ -1,0 +1,56 @@
+- name: Generate SSH Key Pairs Locally
+  hosts: servers
+  gather_facts: false
+  connection: local
+  vars:
+    # Use the combined ID as requested: IP-Hostname
+    host_id: "{{ ansible_host }}-{{ inventory_hostname }}"
+  tasks:
+    - name: Create local directory for host keys
+      ansible.builtin.file:
+        path: "generated_keys/{{ host_id }}"
+        state: directory
+        mode: "0700"
+      delegate_to: localhost
+
+    - name: Generate SSH key pair for {{ inventory_hostname }}
+      community.crypto.openssh_keypair:
+        path: "generated_keys/{{ host_id }}/{{ host_id }}_id_rsa"
+        type: rsa
+        size: 4096
+        state: present
+      delegate_to: localhost
+
+- name: Deploy SSH Keys to Remote Servers (Python-Independent)
+  hosts: servers
+  gather_facts: false
+  vars:
+    host_id: "{{ ansible_host }}-{{ inventory_hostname }}"
+    # ssh_key_exclusive: true # Set to true to override authorized_keys, false to append
+    ssh_key_exclusive: false # Set to true to override authorized_keys, false to append
+  tasks:
+    - name: Read generated public key
+      ansible.builtin.set_fact:
+        new_public_key: "{{ lookup('file', 'generated_keys/' + host_id + '/' + host_id + '_id_rsa.pub') }}"
+
+    - name: Deploy public key using raw module (No Python Required)
+      ansible.builtin.raw: |
+        mkdir -p ~/.ssh && chmod 700 ~/.ssh
+        if [ "{{ ssh_key_exclusive | bool }}" = "True" ]; then
+          echo "{{ new_public_key }}" > ~/.ssh/authorized_keys
+        else
+          grep -qxF "{{ new_public_key }}" ~/.ssh/authorized_keys || echo "{{ new_public_key }}" >> ~/.ssh/authorized_keys
+        fi
+        chmod 600 ~/.ssh/authorized_keys
+      changed_when: true
+
+- name: Finalize Setup
+  hosts: localhost
+  gather_facts: false
+  vars:
+    ssh_key_prefix: "mereb"
+  tasks:
+    - name: Generate helper SSH config
+      ansible.builtin.template:
+        src: ssh_config.j2
+        dest: ssh_config_generated

@@ -1,0 +1,9 @@
+{% for host in groups['servers'] %}
+Host {{ host }}
+    HostName {{ hostvars[host].ansible_host }}
+    User {{ hostvars[host].ansible_user }}
+    IdentityFile {{ playbook_dir }}/generated_keys/{{ hostvars[host].ansible_host }}-{{ host }}/{{ hostvars[host].ansible_host }}-{{ host }}_id_rsa
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+{% endfor %}
